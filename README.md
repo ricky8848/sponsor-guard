@@ -74,3 +74,29 @@ Built in response to the December 2026 GitHub Sponsors fee-swap bug. If this too
 ---
 
 **Keywords**: github sponsors, github sponsors bug, sponsors fee, donation audit, open source funding, github sponsors payout, fee-swap bug, OpenFreeMap
+
+---
+
+## 🔗 Related Resources
+
+**Tools:**
+- [sponsor-guard](https://github.com/ricky8848/sponsor-guard) — Audit your GitHub Sponsors payouts
+
+**Guides:**
+- [How to check payments](https://github.com/ricky8848/check-github-sponsors-payments)
+- [Was I affected?](https://github.com/ricky8848/check-github-sponsors-bug-affected)
+- [Fees explained](https://github.com/ricky8848/github-sponsors-fees-explained)
+
+**Trackers:**
+- [Fee-bug tracker](https://github.com/ricky8848/github-sponsors-fee-bug)
+- [Not paying fix](https://github.com/ricky8848/github-sponsors-not-paying)
+
+**Collections:**
+- [Awesome GitHub Sponsors](https://github.com/ricky8848/awesome-github-sponsors)
+- [Open source funding tools](https://github.com/ricky8848/open-source-funding-tools)
+- [Donation tracking](https://github.com/ricky8848/open-source-donation-tracking)
+- [Alternatives](https://github.com/ricky8848/github-sponsors-alternatives)
+
+---
+
+*Built in response to the December 2026 GitHub Sponsors fee-swap bug.*
