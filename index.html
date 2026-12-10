@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sponsor-guard - Catch missing money in your GitHub Sponsors payouts</title>
+    <meta name="description" content="Audit your GitHub Sponsors transaction exports against what GitHub actually settled. Detects the Dec 2026 fee-swap bug that stole $5,400+ from projects.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #24292f; background: #fff; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #24292f 0%, #1a1e22 100%); color: white; padding: 60px 0; text-align: center; }
+        header h1 { font-size: 2.8em; margin-bottom: 15px; }
+        header .tagline { font-size: 1.3em; opacity: 0.9; margin-bottom: 30px; }
+        .btn { display: inline-block; background: #2da44e; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1em; margin: 5px; transition: transform 0.2s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn.secondary { background: transparent; border: 2px solid white; }
+        .section { padding: 60px 0; }
+        .section.alt { background: #f6f8fa; }
+        .section h2 { font-size: 2em; margin-bottom: 30px; text-align: center; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .feature { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .feature h3 { color: #2da44e; margin-bottom: 12px; font-size: 1.2em; }
+        .code-block { background: #1a1e22; color: #e6edf3; padding: 20px; border-radius: 8px; font-family: 'SF Mono', Monaco, monospace; overflow-x: auto; margin: 20px 0; line-height: 1.8; }
+        .code-block .comment { color: #8b949e; }
+        .code-block .cmd { color: #7ee787; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #d0d7de; }
+        th { background: #f6f8fa; font-weight: 600; }
+        .critical { color: #cf222e; font-weight: 600; }
+        .story { background: #fff8c5; border-left: 4px solid #d4a72c; padding: 20px; margin: 20px 0; border-radius: 6px; }
+        footer { background: #24292f; color: white; padding: 40px 0; text-align: center; }
+        footer a { color: #58a6ff; }
+        .cta-section { text-align: center; padding: 60px 0; background: #f6f8fa; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛡️ sponsor-guard</h1>
+            <p class="tagline">Catch missing money in your GitHub Sponsors payouts</p>
+            <a href="https://github.com/ricky8848/sponsor-guard" class="btn">View on GitHub</a>
+            <a href="#install" class="btn secondary">Get Started</a>
+        </div>
+    </header>
+    <section class="section">
+        <div class="container">
+            <div class="story">
+                <strong>⚠️ December 2026:</strong> OpenFreeMap discovered GitHub Sponsors had paid out only ~6% of one-time donations for 2+ years. The donation amount was silently booked as "processing fees." One project lost <strong>$5,400+</strong>. Personal-account donations paid out <strong>$0</strong> while sponsors were charged the full amount.
+            </div>
+            <p style="text-align:center; font-size:1.1em; margin-top:20px;">
+                <strong>sponsor-guard</strong> audits your transaction exports against what GitHub actually settled — in seconds, fully offline.
+            </p>
+        </div>
+    </section>
+    <section class="section alt">
+        <div class="container">
+            <h2>What it detects</h2>
+            <table>
+                <thead><tr><th>Code</th><th>Severity</th><th>Meaning</th></tr></thead>
+                <tbody>
+                    <tr><td>FEE_SWAP</td><td class="critical">critical</td><td>Donation settled as only the fee — the exact Dec-2026 bug</td></tr>
+                    <tr><td>ZERO_PAYOUT</td><td class="critical">critical</td><td>No payout recorded for a donation</td></tr>
+                    <tr><td>MISSING_PAYOUT</td><td>warning</td><td>Payout missing from export</td></tr>
+                    <tr><td>FEE_OVERRUN</td><td>warning</td><td>Fees exceed expected rate</td></tr>
+                    <tr><td>FEE_EQ_AMOUNT</td><td class="critical">critical</td><td>Fee equals donation amount</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="section" id="install">
+        <div class="container">
+            <h2>Quick start</h2>
+            <div class="code-block">
+<span class="comment"># Install (no dependencies, Node 14+ only)</span><br>
+<span class="cmd">git clone</span> https://github.com/ricky8848/sponsor-guard.git<br>
+<span class="cmd">cd</span> sponsor-guard<br>
+<span class="cmd">node</span> bin/sponsor-guard.js --self-test<br><br>
+<span class="comment"># Audit your transactions</span><br>
+<span class="cmd">node</span> bin/sponsor-guard.js transactions.csv<br><br>
+<span class="comment"># Cross-check against bank statements</span><br>
+<span class="cmd">node</span> bin/sponsor-guard.js transactions.csv --payouts payouts.csv --fee-rate 0.06
+            </div>
+        </div>
+    </section>
+    <section class="section alt">
+        <div class="container">
+            <h2>Why sponsor-guard?</h2>
+            <div class="features">
+                <div class="feature"><h3>🔒 Zero dependencies</h3><p>Pure Node.js, no npm install needed. Run it anywhere, audit your data offline.</p></div>
+                <div class="feature"><h3>⚡ Instant results</h3><p>Analyze thousands of transactions in seconds. Exit codes for CI integration.</p></div>
+                <div class="feature"><h3>🎯 Precise detection</h3><p>Detects 5 types of funding gaps including the exact Dec-2026 fee-swap bug.</p></div>
+                <div class="feature"><h3>🧪 Fully tested</h3><p>10/10 tests passing. Reproduces the real OpenFreeMap case.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="cta-section">
+        <div class="container">
+            <h2>Don't let GitHub keep your money</h2>
+            <p style="margin-bottom:25px; font-size:1.1em;">Audit your payouts now. It takes 30 seconds.</p>
+            <a href="https://github.com/ricky8848/sponsor-guard" class="btn">Get sponsor-guard on GitHub</a>
+        </div>
+</section>
+    <footer>
+        <div class="container">
+            <p><strong>sponsor-guard</strong> — Free & Open Source</p>
+            <p style="margin-top:10px;"><a href="https://github.com/ricky8848/sponsor-guard">GitHub</a> · <a href="https://github.com/ricky8848/sponsor-guard/issues">Issues</a> · <a href="https://github.com/ricky8848/sponsor-guard/releases">Releases</a></p>
+            <p style="margin-top:15px; opacity:0.7; font-size:0.9em;">Built in response to the December 2026 GitHub Sponsors fee-swap bug.</p>
+        </div>
+    </footer>
+</body>
+</html>
