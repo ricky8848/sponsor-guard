@@ -100,3 +100,12 @@ Built in response to the December 2026 GitHub Sponsors fee-swap bug. If this too
 ---
 
 *Built in response to the December 2026 GitHub Sponsors fee-swap bug.*
+
+## 💝 支持这个项目
+
+如果这个项目帮到了你，欢迎扫码支持：
+
+**支付宝**: ![支付宝](payment-qrcodes/alipay.png)
+**微信**: ![微信](payment-qrcodes/wechat.png)
+
+*0平台手续费，直接支持开发者*
