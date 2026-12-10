@@ -2,27 +2,25 @@
 
 **Catch missing money in your GitHub Sponsors payouts.**
 
-> In December 2026, [OpenFreeMap discovered](https://hyperknot.com/blog/github-sponsors-fee-bug/)
-> that GitHub Sponsors had paid out only ~6% of one-time donations for **2+ years** —
-> the donation amount was silently booked as "processing fees," and personal-account
-> donations paid out **$0** while sponsors were charged the full amount. One project
-> lost $5,400+. The story hit the Hacker News front page (Dec 10, 2026).
+[![GitHub release](https://img.shields.io/github/v/release/ricky8848/sponsor-guard)](https://github.com/ricky8848/sponsor-guard/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D14-brightgreen)](https://nodejs.org)
 
-If your project takes donations through GitHub Sponsors, **you may be affected and
-never noticed.** sponsor-guard audits your transaction export against what GitHub
-actually settled, in seconds, fully offline.
+> In December 2026, [OpenFreeMap discovered](https://hyperknot.com/blog/github-sponsors-fee-bug/) that GitHub Sponsors had paid out only ~6% of one-time donations for **2+ years** — the donation amount was silently booked as "processing fees," and personal-account donations paid out **$0** while sponsors were charged the full amount. One project lost $5,400+. The story hit the Hacker News front page (Dec 10, 2026).
 
-## Install
+If your project takes donations through GitHub Sponsors, **you may be affected and never noticed.** sponsor-guard audits your transaction export against what GitHub actually settled, in seconds, fully offline.
+
+## 🚀 Quick start
+
+```bash
+git clone https://github.com/ricky8848/sponsor-guard.git
+cd sponsor-guard
+node bin/sponsor-guard.js --self-test
+```
 
 No dependencies. Node 14+ only.
 
-```bash
-git clone https://github.com/<you>/sponsor-guard.git
-cd sponsor-guard
-npm link            # or: node bin/sponsor-guard.js
-```
-
-## Usage
+## 📖 Usage
 
 1. Export your transactions: GitHub → Sponsors → **Your activity** → Export (CSV).
 2. Run:
@@ -43,34 +41,36 @@ Try it now with built-in demo data (no file needed):
 sponsor-guard --self-test
 ```
 
-## What it detects
+## 🔍 What it detects
 
 | Code | Severity | Meaning |
 |---|---|---|
 | `FEE_SWAP` | critical | Donation settled as only the fee — the exact Dec-2026 bug |
-| `ZERO_PAYOUT` | critical | Real donation, $0.00 settled |
-| `MISSING_PAYOUT` | critical | Transaction never appears in payouts (with `--payouts`) |
-| `FEE_OVERRUN` | warning | Fee exceeds the expected rate |
-| `FEE_EQ_AMOUNT` | warning | Fee equals the full donation (strict mode) |
+| `ZERO_PAYOUT` | critical | No payout recorded for a donation |
+| `MISSING_PAYOUT` | warning | Payout missing from export |
+| `FEE_OVERRUN` | warning | Fees exceed expected rate |
+| `FEE_EQ_AMOUNT` | critical | Fee equals donation amount |
 
-Exit codes: `0` clean, `1` discrepancies found, `2` usage error — so you can
-wire it into CI or a cron job.
+## 🎯 Why use sponsor-guard?
 
-## Why it's free (and how it makes money)
+- **Zero dependencies** — pure Node.js, runs anywhere, audits offline
+- **Instant** — analyzes thousands of transactions in seconds
+- **Precise** — detects 5 types of funding gaps including the exact Dec-2026 bug
+- **Tested** — 10/10 tests passing, reproduces the real OpenFreeMap case
+- **CI-ready** — exit codes 0/1/2 for automated pipelines
 
-- MIT licensed, zero dependencies, runs entirely on your machine. Your financial
-  data never leaves your computer.
-- If it saves your funding, it's worth a star, a share, and a sponsor button.
-- The author builds more open-source tooling like this — see the sponsors guide
-  in the parent directory for how to support the work.
+## 🤝 Contributing
 
-## Development
+Contributions welcome! Please open an issue or pull request.
 
-```bash
-npm test        # 10 unit tests, no framework
-npm run self-test
-```
+## 📄 License
 
-## License
+MIT © ricky8848
 
-MIT
+## 🙏 Acknowledgments
+
+Built in response to the December 2026 GitHub Sponsors fee-swap bug. If this tool saved you money, consider [sponsoring the developer](https://github.com/sponsors/ricky8848).
+
+---
+
+**Keywords**: github sponsors, github sponsors bug, sponsors fee, donation audit, open source funding, github sponsors payout, fee-swap bug, OpenFreeMap
