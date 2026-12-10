@@ -1,0 +1,5 @@
+Transaction Date,Tier Name,Amount,Fee,Processed Amount,Status
+2026-12-07,"$1,000 one time",1000.00,60.00,60.00,settled
+2025-12-01,"$50 one time",50.00,3.00,3.00,settled
+2025-07-07,"$100 one time",100.00,6.00,6.00,settled
+2025-06-07,"$100 one time",100.00,6.00,6.00,settled

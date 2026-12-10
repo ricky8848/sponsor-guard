@@ -1,0 +1,5 @@
+Transaction Date,Tier Name,Amount,Fee,Processed Amount,Status
+2026-12-07,Gold monthly,100.00,6.00,94.00,settled
+2026-11-07,Gold monthly,100.00,6.00,94.00,settled
+2026-10-07,One time,50.00,3.00,47.00,settled
+2026-09-07,Silver monthly,25.00,1.50,23.50,settled

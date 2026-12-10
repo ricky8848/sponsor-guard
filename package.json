@@ -1,0 +1,29 @@
+{
+  "name": "sponsor-guard",
+  "version": "1.0.0",
+  "description": "Audit your GitHub Sponsors payouts and catch missing money — built after the Dec-2026 GitHub Sponsors fee-swap bug.",
+  "main": "lib/audit.js",
+  "bin": {
+    "sponsor-guard": "bin/sponsor-guard.js"
+  },
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "self-test": "node bin/sponsor-guard.js --self-test"
+  },
+  "keywords": [
+    "github-sponsors",
+    "open-source",
+    "funding",
+    "audit",
+    "donations",
+    "cli",
+    "fintech"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
